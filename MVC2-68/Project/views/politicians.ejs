@@ -1,0 +1,15 @@
+<h1>Politicians</h1>
+<a href="/promises">Back</a>
+
+<% politicians.forEach(p => { %>
+  <h3><%= p.name %> (<%= p.party %>)</h3>
+  <ul>
+    <% p.promises.forEach(pr => { %>
+      <li>
+        <a href="/promises/<%= pr.id %>">
+          <%= pr.desc %>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+<% }) %>

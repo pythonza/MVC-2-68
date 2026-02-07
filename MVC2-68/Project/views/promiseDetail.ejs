@@ -1,0 +1,22 @@
+<h2><%= promise.desc %></h2>
+<p>Status: <%= promise.status %></p>
+
+<h3>Campaign</h3>
+<% if (campaign) { %>
+  <p>ปี: <%= campaign.year %> | เขต: <%= campaign.district %></p>
+<% } else { %>
+  <p style="color:red">ไม่พบข้อมูล Campaign</p>
+<% } %>
+
+<h3>Updates</h3>
+<ul>
+  <% updates.forEach(u => { %>
+    <li><%= u.date %> - <%= u.detail %></li>
+  <% }) %>
+</ul>
+
+<% if (promise.status !== 'เงียบหาย') { %>
+  <a href="/promises/<%= promise.id %>/update">Add Update</a>
+<% } %>
+
+<br><a href="/promises">Back</a>

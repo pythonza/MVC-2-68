@@ -1,0 +1,21 @@
+<h1>All Promises</h1>
+
+<p>
+  Role: <strong><%= role %></strong>
+</p>
+
+<a href="/politicians">View Politicians</a> |
+<a href="/logout">Logout</a>
+
+<ul>
+  <% promises.forEach(p => { %>
+    <li>
+      <a href="/promises/<%= p.id %>">
+        <%= p.desc %>
+      </a>
+      <br>
+      วันที่ประกาศ: <%= p.date %> |
+      สถานะ: <%= p.status %>
+    </li>
+  <% }) %>
+</ul>
